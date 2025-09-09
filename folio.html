@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Pierre Amlima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/
+    dist/cdn.min.js"
+      defer
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #0a0a0a;
+        color: #ffffff;
+        line-height: 1.6;
+      }
+
+      .hero-bg {
+        background: radial-gradient(
+            circle at 20% 50%,
+            rgba(99, 102, 241, 0.2) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(139, 92, 246, 0.2) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 40% 80%,
+            rgba(6, 182, 212, 0.2) 0%,
+            transparent 50%
+          ),
+          linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+      }
+
+      .neon-glow {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3),
+          0 0 40px rgba(99, 102, 241, 0.2), 0 0 80px rgba(99, 102, 241, 0.1);
+      }
+
+      .text-glow {
+        text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+      }
+
+      .modal-backdrop {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+      }
+
+      .modal-content {
+        background: linear-gradient(
+          145deg,
+          rgba(15, 23, 42, 0.95),
+          rgba(30, 41, 59, 0.95)
+        );
+        backdrop-filter: blur(30px);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 20px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      .status-badge {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .status-completed {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      }
+
+      .status-progress {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .modal-content {
+          margin: 20px;
+          max-height: 90vh;
+          overflow-y: auto;
+        }
+      }
+
+      .floating {
+        animation: floating 3s ease-in-out infinite;
+      }
+
+      @keyframes floating {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .slide-up {
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px) scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .tech-badge {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        display: inline-block;
+        margin: 3px;
+        transition: all 0.3s ease;
+      }
+
+      .tech-badge:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+      }
+
+      .project-image {
+        transition: transform 0.3s ease;
+      }
+
+      .project-card:hover .project-image {
+        transform: scale(1.05);
+      }
+
+      .project-card {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.05)
+        );
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.6s;
+      }
+
+      .project-card:hover::before {
+        left: 100%;
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        border-color: rgba(99, 102, 241, 0.3);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+          0 0 25px rgba(99, 102, 241, 0.2);
+      }
+
+      .filter-active {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+      }
+
+      .filter-btn {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #cbd5e1;
+        transition: all 0.3s ease;
+      }
+
+      .filter-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        transform: scale(1.05);
+      }
+
+      .navbar-glass {
+        background: rgba(10, 10, 10, 0.9);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        background-size: 200% 200%;
+        animation: gradientShift 3s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .cyber-grid {
+        background-image: linear-gradient(
+            rgba(99, 102, 241, 0.1) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+      }
+
+      .section-title {
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border-radius: 2px;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .loading-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+        transform: translateX(-100%);
+        transition: transform 2s ease;
+        z-index: 1000;
+      }
+
+      .loaded .loading-bar {
+        transform: translateX(0);
+      }
+
+      .stat-card {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          45deg,
+          rgba(79, 70, 229, 0.1),
+          rgba(236, 72, 153, 0.1)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .stat-card:hover::before {
+        opacity: 1;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .btn-primary {
+        display: inline-block;
+        padding: 12px 28px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        color: white;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(99, 102, 241, 0.3);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(99, 102, 241, 0.4);
+      }
+      .btn-cv {
+        display: inline-flex;
+        align-items: center;
+        padding: 12px 24px;
+        background: linear-gradient(90deg, #10b981, #059669);
+        color: white;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+      }
+      .btn-cv:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4);
+      }
+      body {
+        background-color: #0f172a;
+        color: #e2e8f0;
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body
+    class="cyber-grid"
+    x-data="{ 
+        loaded: false,
+        ...projectsData() 
+    }"
+    x-init="setTimeout(() => loaded = true, 100)"
+  >
+    <!-- Loading Bar -->
+    <div class="loading-bar" :class="{ 'loaded': loaded }"></div>
+
+    <!-- Navbar -->
+    <nav
+      class="navbar-glass fixed top-0 w-full z-40 transition-all duration-300"
+      x-data="{ scrolled: false }"
+      @scroll.window="scrolled = window.pageYOffset > 50"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+          <a
+            href="folio.html"
+            class="font-bold text-2xl gradient-text hover:scale-110 transition-transform duration-300"
+          >
+            DevPortfolio
+          </a>
+          <ul class="hidden md:flex space-x-8">
+            <li>
+              <a
+                href="folio.html" 
+                class="relative group text-gray-300 hover:text-white font-medium transition-colors duration-300"
+              >
+                Accueil
+                <span
+                  class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:w-full transition-all duration-300"
+                ></span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#projects"
+                class="relative group text-gray-300 hover:text-white font-medium transition-colors duration-300"  
+              >
+                Projets
+                <span
+                  class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:w-full transition-all duration-300"
+                ></span>
+            </li>
+            <li>
+              <a
+                href="#propos"
+                class="relative group text-gray-300 hover:text-white font-medium transition-colors duration-300"
+              >
+                À propos
+                <span
+                  class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:w-full transition-all duration-300"
+                ></span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="CV PIERRE AMLIMA.pdf" download
+                class="btn-cv text-sm"   
+                >Télécharger CV</a    
+              >
+            </li>
+            <li>
+              <a href="contact.html" class="btn-primary text-sm"> Contact </a>
+            </li>
+          </ul>
+
+          <!-- Mobile Menu Button -->
+          <button
+            class="md:hidden text-gray-300 hover:text-white"
+            x-data="{ open: false }"
+            @click="open = !open"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header
+      class="relative min-h-screen flex items-center justify-center hero-bg"
+      id="home"
+    >
+      <!-- Geometric Shapes -->
+      <div class="absolute inset-0 overflow-hidden">
+        <div
+          class="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-full blur-xl floating"
+          style="animation-delay: 0s"
+        ></div>
+        <div
+          class="absolute top-40 right-20 w-24 h-24 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-full blur-xl floating"
+          style="animation-delay: 1s"
+        ></div>
+        <div
+          class="absolute bottom-40 left-1/4 w-40 h-40 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full blur-xl floating"
+          style="animation-delay: 2s"
+        ></div>
+      </div>
+
+      <div
+        class="relative z-10 text-center px-6 py-16 max-w-5xl mx-auto"
+        x-show="loaded"
+        x-transition:enter="transition ease-out duration-1000"
+        x-transition:enter-start="opacity-0 transform translate-y-10"
+        x-transition:enter-end="opacity-100 transform translate-y-0"
+      >
+        <div class="mb-8">
+          <h1 class="hero-title text-4xl md:text-6xl font-black mb-6">
+            <span class="block text-glow">Bonjour,</span>
+            <span class="block gradient-text">je suis Pierre</span>
+            <span class="block text-4xl md:text-6xl font-light text-gray-300"
+              >K. Amlima</span
+            >
+          </h1>
+        </div>
+
+        <div class="glass-card p-8 mb-12 mx-auto max-w-2xl">
+          <p class="text-xl md:text-2xl font-light text-gray-200 mb-4">
+            Développeur Web Front End
+          </p>
+          <p class="text-gray-400 text-lg max-w-lg mx-auto">
+            Créateur d'expériences digitales modernes et innovantes
+          </p>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row gap-6 justify-center items-center"
+        >
+          <a href="#projects" class="btn-primary neon-glow group">
+            <span class="mr-3">Découvrir mes projets</span>
+          </a>
+          <a
+            href="contact.html"
+            class="glass-card px-8 py-3 text-gray-300 hover:text-white transition-colors duration-300 border border-gray-600 hover:border-indigo-500"
+          >
+            Me contacter
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400"
+      >
+        <div class="flex flex-col items-center space-y-2 floating">
+          <span class="text-sm font-light">Scroll</span>
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            ></path>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section Projets -->
+    <section
+      id="projects"
+      class="py-24 px-6 bg-gradient-to-b from-gray-900 to-black"
+    >
+      <div class="max-w-6xl mx-auto">
+        <!-- En-tête -->
+        <div class="text-center mb-16">
+          <h2
+            class="section-title text-4xl md:text-5xl font-bold gradient-text mb-6"
+          >
+            Mes Projets
+          </h2>
+          <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+            Découvrez mes dernières créations alliant design moderne et
+            fonctionnalités innovantes
+          </p>
+        </div>
+
+        <!-- Grille des projets -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 project-grid"
+        >
+          <template x-for="project in filteredProjects" :key="project.id">
+            <div
+              class="project-card rounded-3xl overflow-hidden cursor-pointer group"
+              @click="openModal(project)"
+            >
+              <!-- Status Badge -->
+              <div
+                :class="project.status === 'Terminé' ? 'status-completed' : 'status-progress'"
+                class="status-badge"
+              >
+                <span x-text="project.status"></span>
+              </div>
+
+              <!-- Image -->
+              <div class="relative h-48 overflow-hidden">
+                <img
+                  :src="project.image"
+                  :alt="project.title"
+                  class="w-full h-full object-cover project-image"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+                ></div>
+              </div>
+
+              <!-- Contenu -->
+              <div class="p-6">
+                <h3
+                  class="text-xl font-bold text-white mb-3 group-hover:text-indigo-400 transition-colors"
+                  x-text="project.title"
+                ></h3>
+                <p
+                  class="text-gray-400 mb-4 line-clamp-2"
+                  x-text="project.description"
+                ></p>
+
+                <!-- Technologies -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <template
+                    x-for="tech in project.technologies.slice(0, 3)"
+                    :key="tech"
+                  >
+                    <span class="tech-badge text-xs" x-text="tech"></span>
+                  </template>
+                  <span
+                    x-show="project.technologies.length > 3"
+                    class="tech-badge text-xs"
+                  >
+                    +<span x-text="project.technologies.length - 3"></span>
+                  </span>
+                </div>
+
+                <!-- Bouton -->
+                <button
+                  class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 transform hover:-translate-y-1"
+                >
+                  Voir les détails
+                </button>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div
+      x-show="showModal"
+      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="opacity-0"
+      x-transition:enter-end="opacity-100"
+      x-transition:leave="transition ease-in duration-200"
+      x-transition:leave-start="opacity-100"
+      x-transition:leave-end="opacity-0"
+      class="fixed inset-0 z-50 flex items-center justify-center modal-backdrop"
+      @click.self="closeModal()"
+    >
+      <div
+        x-show="showModal"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 transform translate-y-4 scale-95"
+        x-transition:enter-end="opacity-100 transform translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 transform translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 transform translate-y-4 scale-95"
+        class="modal-content max-w-4xl max-h-[90vh] overflow-y-auto m-4 relative slide-up"
+      >
+        <!-- Bouton fermer -->
+        <button
+          @click="closeModal()"
+          class="absolute top-4 right-4 z-10 w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- Contenu du modal -->
+        <div x-show="selectedProject" class="p-8">
+          <!-- Header -->
+          <div class="mb-8">
+            <div class="flex items-center gap-4 mb-4">
+              <h2
+                class="text-3xl font-bold gradient-text"
+                x-text="selectedProject?.title"
+              ></h2>
+              <span
+                :class="selectedProject?.status === 'Terminé' ? 'status-completed' : 'status-progress'"
+                class="status-badge"
+                x-text="selectedProject?.status"
+              ></span>
+            </div>
+            <p
+              class="text-gray-300 text-lg"
+              x-text="selectedProject?.fullDescription"
+            ></p>
+          </div>
+
+          <!-- Image principale -->
+          <div class="mb-8 rounded-2xl overflow-hidden">
+            <img
+              :src="selectedProject?.image"
+              :alt="selectedProject?.title"
+              class="w-full h-64 object-cover"
+            />
+          </div>
+
+          <!-- Grille d'informations -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Technologies -->
+            <div class="glass-card p-6 rounded-2xl">
+              <h3
+                class="text-xl font-semibold text-white mb-4 flex items-center"
+              >
+                <svg
+                  class="w-5 h-5 mr-2 text-indigo-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                  ></path>
+                </svg>
+                Technologies utilisées
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <template
+                  x-for="tech in selectedProject?.technologies"
+                  :key="tech"
+                >
+                  <span class="tech-badge" x-text="tech"></span>
+                </template>
+              </div>
+            </div>
+
+            <!-- Fonctionnalités -->
+            <div class="glass-card p-6 rounded-2xl">
+              <h3
+                class="text-xl font-semibold text-white mb-4 flex items-center"
+              >
+                <svg
+                  class="w-5 h-5 mr-2 text-green-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                Fonctionnalités clés
+              </h3>
+              <ul class="space-y-2">
+                <template
+                  x-for="feature in selectedProject?.features"
+                  :key="feature"
+                >
+                  <li class="text-gray-300 flex items-center">
+                    <svg
+                      class="w-4 h-4 mr-2 text-indigo-400 flex-shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    <span x-text="feature"></span>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Défis et solutions -->
+          <div
+            x-show="selectedProject?.challenges"
+            class="glass-card p-6 rounded-2xl mb-8"
+          >
+            <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+              <svg
+                class="w-5 h-5 mr-2 text-yellow-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                ></path>
+              </svg>
+              Défis et solutions
+            </h3>
+            <p class="text-gray-300" x-text="selectedProject?.challenges"></p>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="flex flex-wrap gap-4 justify-center">
+            <a
+              :href="selectedProject?.demoUrl"
+              x-show="selectedProject?.demoUrl"
+              target="_blank"
+              class="btn-primary"
+            >
+              <svg
+                class="w-5 h-5 mr-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                ></path>
+              </svg>
+              Voir la démo
+            </a>
+            <a
+              :href="selectedProject?.githubUrl"
+              x-show="selectedProject?.githubUrl"
+              target="_blank"
+              class="glass-card px-6 py-3 rounded-full text-white hover:bg-white/20 transition-colors inline-flex items-center"
+            >
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  fill-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.486 2 12.021c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.866-.014-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.004.07 1.531 1.033 1.531 1.033.892 1.53 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.338 1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.027 1.595 1.027 2.688 0 3.848-2.339 4.695-4.566 4.944.359.309.678.918.678 1.85 0 1.335-.012 2.414-.012 2.743 0 .268.18.58.688.481A10.025 10.025 0 0022 12.021C22 6.486 17.523 2 12 2z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Code source
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+     <section class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <h2
+        class="section-title text-4xl md:text-5xl font-bold gradient-text mb-6"
+      >
+        Compétences
+      </h2>
+      <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+        Technologies et outils que je maîtrise pour créer des expériences
+        web exceptionnelles
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div
+        class="glass-card p-6 text-center rounded-2xl hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center"
+        >
+          <span class="text-2xl font-bold text-white">H</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">HTML5</h3>
+        <p class="text-sm text-gray-400">Structure & Sémantique</p>
+      </div>
+
+      <div
+        class="glass-card p-6 text-center rounded-2xl hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center"
+        >
+          <span class="text-2xl font-bold text-white">C</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">CSS3</h3>
+        <p class="text-sm text-gray-400">Design & Animation</p>
+      </div>
+
+      <div
+        class="glass-card p-6 text-center rounded-2xl hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r from-teal-500 to-green-500 flex items-center justify-center"
+        >
+          <span class="text-2xl font-bold text-white">JS</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">JavaScript</h3>
+        <p class="text-sm text-gray-400">Langage de programmation</p>
+      </div>
+
+      <div
+        class="glass-card p-6 text-center rounded-2xl hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center"
+        >
+          <span class="text-2xl font-bold text-white">L</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">Laravel</h3>
+        <p class="text-sm text-gray-400">PHP Framework</p>
+      </div>
+
+      <div
+        class="glass-card p-6 text-center rounded-2xl hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 flex items-center justify-center"
+        >
+          <span class="text-2xl font-bold text-white">&lt;/&gt;</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">VS Code</h3>
+        <p class="text-sm text-gray-400">Éditeur de code</p>
+      </div>
+
+      <div
+        class="glass-card p-6 text-center rounded-2xl hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center"
+        >
+          <span class="text-2xl font-bold text-white">F</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">Figma</h3>
+        <p class="text-sm text-gray-400">Design & Prototypage</p>
+      </div>
+
+      <div
+        class="glass-card p-6 text-center rounded-2xl hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center"
+        >
+          <span class="text-2xl font-bold text-white">C</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">Canva</h3>
+        <p class="text-sm text-gray-400">Design graphique</p>
+      </div>
+
+      <div
+        class="glass-card p-6 text-center rounded-2xl hover:scale-105 transition-transform duration-300"
+      >
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-r from-gray-700 to-gray-900 flex items-center justify-center"
+        >
+          <span class="text-2xl font-bold text-white">G</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">GitHub</h3>
+        <p class="text-sm text-gray-400">Contrôle de version</p>
+      </div>
+    </div>
+      </div>
+     </section>
+
+    <!-- About Section -->
+    <section id="propos" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-8">
+              À propos de moi
+            </h2>
+            <div class="space-y-6 text-gray-300 text-lg leading-relaxed">
+              <p>
+                Je reponds au nom de <strong>Pierre Komlan AMLIMA</strong>.
+                Passionné par le développement web front-end, je transforme des
+                idées en expériences digitales captivantes. Mon approche combine
+                créativité artistique et rigueur technique.
+              </p>
+              <p>
+                Chaque projet est une opportunité d'explorer de nouvelles
+                technologies et de repousser les limites du possible sur le web
+                moderne.
+              </p>
+            </div>
+
+            <!-- Technologies -->
+            <div class="flex flex-wrap gap-4 mt-8">
+              <span class="px-4 py-2 glass-card rounded-full text-sm"
+                >React</span
+              >
+              <span class="px-4 py-2 glass-card rounded-full text-sm">PHP</span>
+              <span class="px-4 py-2 glass-card rounded-full text-sm"
+                >Vue.js</span
+              >
+              <span class="px-4 py-2 glass-card rounded-full text-sm"
+                >JavaScript</span
+              >
+              <span class="px-4 py-2 glass-card rounded-full text-sm"
+                >Tailwind CSS</span
+              >
+              <span class="px-4 py-2 glass-card rounded-full text-sm"
+                >CSS3</span
+              >
+              <span class="px-4 py-2 glass-card rounded-full text-sm"
+                >Laravel</span
+              >
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="flex flex-wrap gap-4 mt-8">
+              <a href="contact.html" class="btn-primary">
+                Travaillons ensemble
+              </a>
+              <a href="CV PIERRE AMLIMA.pdf" class="btn-cv" download>
+                <i class="fas fa-download mr-2"></i>
+                Télécharger mon CV
+              </a>
+            </div>
+          </div>
+
+          <!-- Image -->
+          <div class="flex justify-center">
+            <div
+              class="relative w-80 h-90 rounded-2xl overflow-hidden shadow-xl border-4 border-purple-500/50"
+            >
+              <img
+                src="moi.jpg"
+                alt="Photo de profil"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-6 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center">
+          <div class="glass-card p-12 rounded-3xl">
+            <h3 class="text-3xl font-bold text-white mb-6">
+              Prêt à donner vie à votre projet ?
+            </h3>
+            <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+              Discutons de vos besoins et trouvons ensemble la solution parfaite
+              pour votre présence digitale
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+              <a href="contact.html" class="btn-primary text-lg px-8 py-4">
+                <svg
+                  class="w-5 h-5 mr-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  ></path>
+                </svg>
+                Démarrer un projet
+              </a>
+                      
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="relative py-16 px-6 border-t border-gray-800 bg-gradient-to-b from-gray-900 to-black"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <!-- Brand -->
+          <div class="text-center md:text-left">
+            <h3 class="text-2xl font-bold gradient-text mb-4">
+              Pierre K. Amlima
+            </h3>
+            <p class="text-gray-400 mb-6">Développeur Web Front End</p>
+            <div class="flex justify-center md:justify-start space-x-4">
+              <!-- LinkedIn -->
+              <a
+                href="https://www.linkedin.com/in/pierre-amlima-152a55340"
+                target="_blank"
+                class="glass-card p-3 rounded-xl hover:bg-white/10 transition-colors group"
+              >
+                <svg
+                  class="w-5 h-5 text-gray-400 group-hover:text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="https://github.com/Pierre75-amlima"
+                target="_blank"
+                class="glass-card p-3 rounded-xl hover:bg-white/10 transition-colors group"
+              >
+                <svg
+                  class="w-5 h-5 text-gray-400 group-hover:text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.486 2 12.021c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.482 
+      0-.237-.009-.866-.014-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 
+      1.004.07 1.531 1.033 1.531 1.033.892 1.53 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 
+      0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 
+      1.705.115 2.504.338 1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.027 1.595 
+      1.027 2.688 0 3.848-2.339 4.695-4.566 4.944.359.309.678.918.678 1.85 
+      0 1.335-.012 2.414-.012 2.743 0 .268.18.58.688.481A10.025 10.025 0 0022 12.021C22 6.486 17.523 2 12 2z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/2290167475433"
+                target="_blank"
+                class="glass-card p-3 rounded-xl hover:bg-white/10 transition-colors group"
+              >
+                <svg
+                  class="w-5 h-5 text-gray-400 group-hover:text-green-400"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.52 3.48A11.93 11.93 0 0012 .07C5.38.07.07 5.38.07 12c0 2.11.55 4.15 1.6 5.95L.07 24l6.2-1.58A11.9 11.9 0 0012 24c6.62 0 11.93-5.31 11.93-11.93 0-3.18-1.24-6.17-3.41-8.34zM12 21.4c-1.9 0-3.73-.52-5.32-1.5l-.38-.23-3.67.93.98-3.58-.25-.37a9.42 9.42 0 01-1.47-5.07c0-5.2 4.23-9.43 9.43-9.43a9.38 9.38 0 019.43 9.43c0 5.2-4.23 9.42-9.43 9.42zm5.13-7.03c-.28-.14-1.65-.82-1.91-.92-.26-.1-.45-.14-.64.14-.2.28-.74.91-.91 1.1-.17.2-.34.21-.63.07-.28-.14-1.2-.44-2.3-1.4-.85-.75-1.42-1.68-1.59-1.96-.17-.28-.02-.43.13-.57.13-.13.28-.34.42-.51.14-.17.19-.29.28-.48.09-.19.05-.35-.02-.49-.07-.14-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49-.17-.01-.37-.02-.57-.02s-.53.07-.81.35c-.28.28-1.06 1.04-1.06 2.53s1.09 2.94 1.24 3.14c.15.2 2.14 3.26 5.18 4.57.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.33-.07-.12-.26-.19-.54-.33z"
+                  />
+                </svg>
+              </a>
+
+              <!-- Email -->
+              <a
+                href="mailto:pierreamlima040@gmail.com"
+                class="glass-card p-3 rounded-xl hover:bg-white/10 transition-colors group"
+              >
+                <svg
+                  class="w-5 h-5 text-gray-400 group-hover:text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Liens rapides -->
+          <div class="text-center md:text-left">
+            <h4 class="text-lg font-semibold text-white mb-6">Navigation</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="folio.html"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Accueil</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#projets"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Projets</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#propos"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >À propos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Compétences -->
+          <div class="text-center md:text-left">
+            <h4 class="text-lg font-semibold text-white mb-6">Expertises</h4>
+            <ul class="space-y-3">
+              <li class="text-gray-400">Développement React</li>
+              <li class="text-gray-400">Applications Responsive</li>
+              <li class="text-gray-400">Canva</li>
+              <li class="text-gray-400">Intégration Web</li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="text-center md:text-left">
+            <h4 class="text-lg font-semibold text-white mb-6">Contactez-moi</h4>
+            <p class="text-gray-400 mb-4">
+              Disponible pour de nouveaux projets
+            </p>
+            <a
+              href="mailto:pierreamlima040@gmail.com"
+              class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-1"
+            >
+              Me contacter
+            </a>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="pt-8 mt-8 border-t border-gray-800 text-center">
+          <p class="text-gray-500 text-sm">
+            &copy; 2023 Pierre K. Amlima. Tous droits réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function projectsData() {
+        return {
+          activeFilter: "tous",
+          showModal: false,
+          selectedProject: null,
+
+          projects: [
+            {
+              id: 1,
+              title: "E-Commerce ",
+              category: "web",
+              status: "En cours",
+              image:
+                src="ecomm.png",
+              description:
+                "Plateforme e-commerce moderne avec panier intelligent",
+              fullDescription:
+                "Plateforme e-commerce complète avec panier, paiement et gestion des produits. Intégration avec laravel.",
+              technologies: [
+                "HTML5",
+                "CSS3",
+                "Bootstrap",
+                "Laravel",
+              ],
+              features: [
+                "Gestion complète des produits",
+                "Système de panier intelligent",
+                "Gestion des commandes",
+              ],
+              challenges:
+                "Le principal défi était d'optimiser les performances pour gérer un catalogue de plus de 10,000 produits tout en maintenant une expérience utilisateur fluide.",
+              githubUrl: "https://github.com/Pierre75-amlima/ecommerce",
+            },
+            {
+              id: 2,
+              title: "Système administratif",
+              category: "app",
+              status: "Terminé",
+              image: src="adm.PNG",
+              description:
+                "Une application centralisée qui gère les données et processus académiques des étudiants ",
+              fullDescription:
+                "Une application centralisée qui gère les données et processus académiques des étudiants (inscriptions, notes, emplois du temps, absences) via une interface unique, sécurisée et accessible (étudiants, enseignants, administration).",
+              technologies: [
+                "HTML5",
+                "CSS3",
+                "JavaScript",
+                "PHP",
+                "MySQL",],
+              features: [
+                "Graphiques interactifs en temps réel",
+                "Rapports personnalisables",
+                "Notifications push",
+                "Gestion des utilisateurs",
+              ],
+              challenges:
+                "L'optimisation des requêtes pour afficher des graphiques avec des millions de points de données était complexe.",
+              githubUrl:
+                "https://github.com/Pierre75-amlima/Systeme",
+            },
+            {
+              id: 3,
+              title: "Portfolio Créatif",
+              category: "design",
+              status: "Terminé",
+              image: src="dg.PNG",
+              description: "Portfolio sur mesure pour le Directeur Général de l'EIG.",
+              fullDescription:
+                "Portfolio sur mesure pour le Directeur Général de l'EIG, alliant élégance et performance pour incarner l'excellence et la vision stratégique. Une interface épurée et puissante, conçue pour mettre en lumière l'impact et le leadership à travers une expérience numérique immersive et raffinée.",
+              technologies: ["HTML5", "CSS3", "MySQL", "Bootstrap", "JavaScript", "Laravel"],
+              features: [
+                "Formulaire de contact dynamique",
+                "Design 100% responsive",
+                "Optimisation SEO",
+                "Termes plus évocateurs",
+                "Langage professionnel",
+                "Avantage client",
+              ],
+              challenges:
+                "Assurer la fluidité d'animations complexes sur mobile grâce à une optimisation poussée du CSS et à la suppression des reflows pour garantir une expérience parfaitement lisse.",
+              githubUrl:"",
+            },
+            {
+              id: 4,
+              title: "Site web Fièrement Béninois",
+              category: "web",
+              status: "Terminé",
+              image: src="fierement.PNG",
+              description:
+                " Une vitrine numérique élégante et performante, propulsée par Laravel",
+              fullDescription:
+                "Une vitrine numérique élégante et performante, propulsée par Laravel, mettant en lumière le riche patrimoine culturel et artisanal du Bénin. Alliant puissance technique et esthétique, le site offre une navigation fluide, un espace administrateur intuitif et une expérience immersive au service de la promotion des talents locaux.",
+              technologies: [
+                "HTML5",
+                "CSS3",
+                "Tailwind CSS",
+                "JavaScript",
+                "Laravel",
+                "MySQL",
+              ],
+              features: [
+                "Catalogue interactif des produits et artisans locaux",
+                "Notifications push",
+                "Gestion des équipes",
+                "Dashboard différencié pour chaque rôle",
+                "Rapports de productivité",
+              ],
+              challenges:
+                "Adaptation aux réseaux mobiles intermittents du Bénin et mise en place d’une synchronisation intelligente respectant les réalités locales des utilisateurs.",
+              githubUrl:
+                "https://github.com/Pierre75-amlima/Fi-rement-B-ninois",
+            },
+            {
+              id: 5,
+              title: "Site Vitrine Design Interieur",
+              category: "web",
+              status: "en cours",
+              image: src="meuble.PNG",
+              description: "Site vitrine moderne pour un studio de design d’intérieur.",
+              fullDescription:
+                "Site vitrine moderne pour un studio de design d’intérieur, mettant en valeur les services et produits avec un design épuré",
+              technologies: ["HTML5", "CSS3"],
+              features: [
+                "Menu interactif",
+                "Galerie photos ",
+                "Intégration réseaux sociaux",
+              ],
+              challenges:
+                "Créer une galerie d'images haute définition à chargement ultra-rapide, alliant esthétique élégante et performances optimales, même avec un faible débit internet.",
+              githubUrl:
+                "https://github.com/Pierre75-amlima/Design",
+            },
+            {
+              id: 6,
+              title: "Jeu de calcul mental",
+              category: "app",
+              status: "Terminé",
+              image: src="jeu.PNG",
+              description:
+                "Une application web interactive de calcul mental pour enfants.",
+              fullDescription:
+                "Une application web interactive de calcul mental qui permet aux utilisateurs d'améliorer leurs compétences en calcul à travers différents niveaux de difficulté.",
+              technologies: [
+                "HTML5",
+                "CSS3",
+                "JavaScript",
+              ],
+              features: [
+                "Opérations mathématiques aléatoires",
+                "Niveaux de difficulté",
+                "Système de score ",
+                "Interface responsive",
+                "Feedback visuel ",
+              ],
+              challenges:
+                "Implémentation d'un algorithme qui adapte la complexité des opérations en fonction du niveau sélectionné, avec une répartition équilibrée entre les différentes opérations.",
+              githubUrl: "https://github.com/Pierre75-amlima/calcul",
+            },
+          ],
+
+          get filteredProjects() {
+            if (this.activeFilter === "tous") {
+              return this.projects;
+            }
+            return this.projects.filter(
+              (project) => project.category === this.activeFilter
+            );
+          },
+
+          openModal(project) {
+            this.selectedProject = project;
+            this.showModal = true;
+            document.body.style.overflow = "hidden";
+          },
+
+          closeModal() {
+            this.showModal = false;
+            this.selectedProject = null;
+            document.body.style.overflow = "auto";
+          },
+        };
+      }
+
+      // Animation des cartes au scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observer les cartes projet au chargement
+      document.addEventListener("DOMContentLoaded", () => {
+        const projectCards = document.querySelectorAll(".project-card");
+        projectCards.forEach((card) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(50px)";
+          card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(card);
+        });
+      });
+
+      // Fermer modal avec Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const projectsComponent =
+            document.querySelector("[x-data]").__x.$data;
+          if (projectsComponent.showModal) {
+            projectsComponent.closeModal();
+          }
+        }
+      });
+
+      // Animation de typing pour les titres
+      function typeWriter(element, text, speed = 100) {
+        let i = 0;
+        element.innerHTML = "";
+
+        function type() {
+          if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+          }
+        }
+        type();
+      }
+
+      // Initialiser les animations au chargement
+      window.addEventListener("load", () => {
+        // Animation du titre principal
+        const mainTitle = document.querySelector(".section-title");
+        if (mainTitle) {
+          const titleText = mainTitle.textContent;
+          typeWriter(mainTitle, titleText, 150);
+        }
+
+        // Animation des éléments avec un délai
+        setTimeout(() => {
+          const elementsToAnimate = document.querySelectorAll(".slide-in");
+          elementsToAnimate.forEach((element, index) => {
+            setTimeout(() => {
+              element.style.opacity = "1";
+              element.style.transform = "translateY(0)";
+            }, index * 200);
+          });
+        }, 500);
+      });
+
+      // Effet parallaxe simple
+      window.addEventListener("scroll", () => {
+        const scrolled = window.pageYOffset;
+        const parallaxElements = document.querySelectorAll(".floating");
+
+        parallaxElements.forEach((element, index) => {
+          const speed = 0.5 + index * 0.1;
+          const yPos = -(scrolled * speed);
+          element.style.transform = `translateY(${yPos}px)`;
+        });
+      });
+
+      // Smooth scroll pour les liens internes
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+
+    <script>
+      // Animation simple pour les boutons
+      document.querySelectorAll(".btn-primary, .btn-cv").forEach((button) => {
+        button.addEventListener("mouseenter", function () {
+          this.style.transform = "translateY(-2px)";
+        });
+        button.addEventListener("mouseleave", function () {
+          this.style.transform = "translateY(0)";
+        });
+      });
+    </script>
+  </body>
+</html>

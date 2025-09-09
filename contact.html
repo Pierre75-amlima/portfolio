@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Contact | Pierre Amlima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+      defer
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Poppins", sans-serif;
+      }
+
+      section {
+        background: #0a0a0a;
+        color: #ffffff;
+        line-height: 1.6;
+      }
+
+      .navbar-glass {
+        background: rgba(15, 15, 15, 0.95);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-bg {
+        background: radial-gradient(
+            circle at 20% 50%,
+            rgba(99, 102, 241, 0.2) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(139, 92, 246, 0.2) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 40% 80%,
+            rgba(6, 182, 212, 0.2) 0%,
+            transparent 50%
+          ),
+          linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        background-size: 200% 200%;
+        animation: gradientShift 3s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+      }
+
+      .section-title {
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border-radius: 2px;
+      }
+
+      .form-input {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: rgba(99, 102, 241, 0.5);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      }
+
+      .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <nav
+      class="navbar-glass fixed top-0 w-full z-40 transition-all duration-300"
+      x-data="{ scrolled: false }"
+      @scroll.window="scrolled = window.pageYOffset > 50"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+          <a
+            href="/"
+            class="font-bold text-2xl gradient-text hover:scale-110 transition-transform duration-300"
+          >
+            DevPortfolio
+          </a>
+          <ul class="hidden md:flex space-x-8">
+            <li>
+              <a
+                href="folio.html"
+                class="relative group text-gray-300 hover:text-white font-medium transition-colors duration-300"
+              >
+                Accueil
+                <span
+                  class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:w-full transition-all duration-300"
+                ></span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="folio.html#projects"
+                class="relative group text-gray-300 hover:text-white font-medium transition-colors duration-300"
+              >
+                Projets
+                <span
+                  class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:w-full transition-all duration-300"
+                ></span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="folio.html#propos"
+                class="relative group text-gray-300 hover:text-white font-medium transition-colors duration-300"
+              >
+                À propos
+                <span
+                  class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:w-full transition-all duration-300"
+                ></span>
+              </a>
+            </li>
+            <li>
+              <a href="contact.html" class="btn-primary text-sm"> Contact </a>
+            </li>
+          </ul>
+
+          <!-- Mobile Menu Button -->
+          <button
+            class="md:hidden text-gray-300 hover:text-white"
+            x-data="{ open: false }"
+            @click="open = !open"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section
+      class="min-h-screen flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 hero-bg"
+    >
+      <div class="max-w-2xl w-full space-y-8">
+        <div class="text-center">
+          <h2 class="text-4xl font-bold gradient-text mb-3">
+            📬 Contactez-moi
+          </h2>
+          <p class="text-gray-400 mb-10">
+            Vous avez un projet, une idée ou une question ?<br />
+            Remplissez le formulaire ci-dessous et je vous répondrai rapidement.
+          </p>
+        </div>
+
+        <!-- Contact Form -->
+        <form class="glass-card p-8 space-y-6">
+          <div>
+            <label class="block mb-2 font-medium text-gray-300" for="name"
+              >Nom complet</label
+            >
+            <input
+              type="text"
+              name="name"
+              id="name"
+              class="form-input w-full rounded-lg p-3 focus:outline-none"
+              placeholder="Votre nom"
+              required
+            />
+          </div>
+          <div>
+            <label class="block mb-2 font-medium text-gray-300" for="email"
+              >Email</label
+            >
+            <input
+              type="email"
+              name="email"
+              id="email"
+              class="form-input w-full rounded-lg p-3 focus:outline-none"
+              placeholder="votre@email.com"
+              required
+            />
+          </div>
+          <div>
+            <label class="block mb-2 font-medium text-gray-300" for="message"
+              >Message</label
+            >
+            <textarea
+              name="message"
+              id="message"
+              rows="5"
+              class="form-input w-full rounded-lg p-3 focus:outline-none"
+              placeholder="Décrivez votre projet ou posez votre question..."
+              required
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="btn-primary w-full justify-center text-lg py-4"
+          >
+            ✉️ Envoyer le message
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer
+      class="relative py-16 px-6 border-t border-gray-800 bg-gradient-to-b from-gray-900 to-black"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <!-- Brand -->
+          <div class="text-center md:text-left">
+            <h3 class="text-2xl font-bold gradient-text mb-4">
+              Pierre K. Amlima
+            </h3>
+            <p class="text-gray-400 mb-6">Développeur Web Front End</p>
+            <div class="flex justify-center md:justify-start space-x-4">
+              <!-- LinkedIn -->
+              <a
+                href="https://www.linkedin.com/in/pierre-amlima-152a55340"
+                target="_blank"
+                class="glass-card p-3 rounded-xl hover:bg-white/10 transition-colors group"
+              >
+                <svg
+                  class="w-5 h-5 text-gray-400 group-hover:text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="https://github.com/Pierre75-amlima"
+                target="_blank"
+                class="glass-card p-3 rounded-xl hover:bg-white/10 transition-colors group"
+              >
+                <svg
+                  class="w-5 h-5 text-gray-400 group-hover:text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.486 2 12.021c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.482 
+      0-.237-.009-.866-.014-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 
+      1.004.07 1.531 1.033 1.531 1.033.892 1.53 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 
+      0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 
+      1.705.115 2.504.338 1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.027 1.595 
+      1.027 2.688 0 3.848-2.339 4.695-4.566 4.944.359.309.678.918.678 1.85 
+      0 1.335-.012 2.414-.012 2.743 0 .268.18.58.688.481A10.025 10.025 0 0022 12.021C22 6.486 17.523 2 12 2z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/2290167475433"
+                target="_blank"
+                class="glass-card p-3 rounded-xl hover:bg-white/10 transition-colors group"
+              >
+                <svg
+                  class="w-5 h-5 text-gray-400 group-hover:text-green-400"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M20.52 3.48A11.93 11.93 0 0012 .07C5.38.07.07 5.38.07 12c0 2.11.55 4.15 1.6 5.95L.07 24l6.2-1.58A11.9 11.9 0 0012 24c6.62 0 11.93-5.31 11.93-11.93 0-3.18-1.24-6.17-3.41-8.34zM12 21.4c-1.9 0-3.73-.52-5.32-1.5l-.38-.23-3.67.93.98-3.58-.25-.37a9.42 9.42 0 01-1.47-5.07c0-5.2 4.23-9.43 9.43-9.43a9.38 9.38 0 019.43 9.43c0 5.2-4.23 9.42-9.43 9.42zm5.13-7.03c-.28-.14-1.65-.82-1.91-.92-.26-.1-.45-.14-.64.14-.2.28-.74.91-.91 1.1-.17.2-.34.21-.63.07-.28-.14-1.2-.44-2.3-1.4-.85-.75-1.42-1.68-1.59-1.96-.17-.28-.02-.43.13-.57.13-.13.28-.34.42-.51.14-.17.19-.29.28-.48.09-.19.05-.35-.02-.49-.07-.14-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49-.17-.01-.37-.02-.57-.02s-.53.07-.81.35c-.28.28-1.06 1.04-1.06 2.53s1.09 2.94 1.24 3.14c.15.2 2.14 3.26 5.18 4.57.72.31 1.28.50 1.72.64.72.23 1.37.20 1.89.12.58-.09 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.33-.07-.12-.26-.19-.54-.33z"
+                  />
+                </svg>
+              </a>
+
+              <!-- Email -->
+              <a
+                href="mailto:pierreamlima040@gmail.com"
+                class="glass-card p-3 rounded-xl hover:bg-white/10 transition-colors group"
+              >
+                <svg
+                  class="w-5 h-5 text-gray-400 group-hover:text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Liens rapides -->
+          <div class="text-center md:text-left">
+            <h4 class="text-lg font-semibold text-white mb-6">Navigation</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Accueil</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Projets</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >À propos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Compétences -->
+          <div class="text-center md:text-left">
+            <h4 class="text-lg font-semibold text-white mb-6">Expertises</h4>
+            <ul class="space-y-3">
+              <li class="text-gray-400">Développement React</li>
+              <li class="text-gray-400">Applications Responsive</li>
+              <li class="text-gray-400">Canva</li>
+              <li class="text-gray-400">Intégration Web</li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="text-center md:text-left">
+            <h4 class="text-lg font-semibold text-white mb-6">Contactez-moi</h4>
+            <p class="text-gray-400 mb-4">
+              Disponible pour de nouveaux projets
+            </p>
+            <a
+              href="mailto:pierreamlima040@gmail.com"
+              class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-1"
+            >
+              Me contacter
+            </a>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="pt-8 mt-8 border-t border-gray-800 text-center">
+          <p class="text-gray-500 text-sm">
+            &copy; 2023 Pierre K. Amlima. Tous droits réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
