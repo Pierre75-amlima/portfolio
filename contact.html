@@ -2,6 +2,7 @@
 <html lang="fr">
   <head>
     <title>Contact | Pierre Amlima</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
@@ -73,6 +74,36 @@
         }
       }
 
+      @keyframes slide-in {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes slide-out {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
+
+      .animate-slide-in {
+        animation: slide-in 0.5s ease-out forwards;
+      }
+
+      .animate-slide-out {
+        animation: slide-out 0.5s ease-in forwards;
+      }
+
       .btn-primary {
         background: linear-gradient(135deg, #6366f1, #8b5cf6);
         padding: 12px 30px;
@@ -124,19 +155,72 @@
       .form-input::placeholder {
         color: rgba(255, 255, 255, 0.4);
       }
+
+      /* Styles pour le menu mobile */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(20px);
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+      }
+
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      .mobile-menu ul {
+        list-style: none;
+        text-align: center;
+      }
+
+      .mobile-menu li {
+        margin: 20px 0;
+      }
+
+      .mobile-menu a {
+        color: white;
+        font-size: 1.5rem;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .mobile-menu a:hover {
+        color: #8b5cf6;
+      }
+
+      .close-menu {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+      }
     </style>
   </head>
   <body>
     <nav
       class="navbar-glass fixed top-0 w-full z-40 transition-all duration-300"
-      x-data="{ scrolled: false }"
+      x-data="{ scrolled: false, mobileOpen: false }"
       @scroll.window="scrolled = window.pageYOffset > 50"
     >
-      <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex justify-between items-center h-16">
           <a
             href="index.html"
-            class="font-bold text-2xl gradient-text hover:scale-110 transition-transform duration-300"
+            class="font-bold text-xl sm:text-2xl gradient-text hover:scale-110 transition-transform duration-300"
           >
             DevPortfolio
           </a>
@@ -181,9 +265,8 @@
 
           <!-- Mobile Menu Button -->
           <button
-            class="md:hidden text-gray-300 hover:text-white"
-            x-data="{ open: false }"
-            @click="open = !open"
+            class="md:hidden text-gray-300 hover:text-white z-50"
+            @click="mobileOpen = !mobileOpen"
           >
             <svg
               class="w-6 h-6"
@@ -201,84 +284,126 @@
           </button>
         </div>
       </div>
+
+      <!-- Mobile Menu -->
+      <div
+        class="mobile-menu md:hidden"
+        :class="{ 'open': mobileOpen }"
+        x-show="mobileOpen"
+        x-transition
+      >
+        <button class="close-menu" @click="mobileOpen = false">×</button>
+        <ul>
+          <li>
+            <a href="index.html" @click="mobileOpen = false">Accueil</a>
+          </li>
+          <li>
+            <a href="index.html#projects" @click="mobileOpen = false"
+              >Projets</a
+            >
+          </li>
+          <li>
+            <a href="index.html#propos" @click="mobileOpen = false">À propos</a>
+          </li>
+          <li>
+            <a
+              href="contact.html"
+              @click="mobileOpen = false"
+              class="btn-primary mt-4"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </div>
     </nav>
 
     <section
-      class="min-h-screen flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 hero-bg"
+      class="min-h-screen flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 hero-bg pt-24"
     >
       <div class="max-w-2xl w-full space-y-8">
         <div class="text-center">
-          <h2 class="text-4xl font-bold gradient-text mb-3">
+          <h2 class="text-3xl sm:text-4xl font-bold gradient-text mb-3">
             📬 Contactez-moi
           </h2>
-          <p class="text-gray-400 mb-10">
+          <p class="text-gray-400 mb-6 sm:mb-10 text-sm sm:text-base">
             Vous avez un projet, une idée ou une question ?<br />
             Remplissez le formulaire ci-dessous et je vous répondrai rapidement.
           </p>
         </div>
 
         <!-- Contact Form -->
-        <form class="glass-card p-8 space-y-6">
+        <form id="contact-form" class="glass-card p-6 sm:p-8 space-y-6">
           <div>
-            <label class="block mb-2 font-medium text-gray-300" for="name"
+            <label
+              class="block mb-2 font-medium text-gray-300 text-sm sm:text-base"
+              for="name"
               >Nom complet</label
             >
             <input
               type="text"
-              name="name"
+              name="user_name"
               id="name"
-              class="form-input w-full rounded-lg p-3 focus:outline-none"
+              class="form-input w-full rounded-lg p-3 focus:outline-none text-sm sm:text-base"
               placeholder="Votre nom"
               required
             />
           </div>
           <div>
-            <label class="block mb-2 font-medium text-gray-300" for="email"
+            <label
+              class="block mb-2 font-medium text-gray-300 text-sm sm:text-base"
+              for="email"
               >Email</label
             >
             <input
               type="email"
-              name="email"
+              name="user_email"
               id="email"
-              class="form-input w-full rounded-lg p-3 focus:outline-none"
+              class="form-input w-full rounded-lg p-3 focus:outline-none text-sm sm:text-base"
               placeholder="votre@email.com"
               required
             />
           </div>
           <div>
-            <label class="block mb-2 font-medium text-gray-300" for="message"
+            <label
+              class="block mb-2 font-medium text-gray-300 text-sm sm:text-base"
+              for="message"
               >Message</label
             >
             <textarea
               name="message"
               id="message"
               rows="5"
-              class="form-input w-full rounded-lg p-3 focus:outline-none"
+              class="form-input w-full rounded-lg p-3 focus:outline-none text-sm sm:text-base"
               placeholder="Décrivez votre projet ou posez votre question..."
               required
             ></textarea>
           </div>
           <button
             type="submit"
-            class="btn-primary w-full justify-center text-lg py-4"
+            class="btn-primary w-full justify-center text-base sm:text-lg py-3 sm:py-4"
           >
             ✉️ Envoyer le message
           </button>
+          <p id="status" class="text-center text-sm mt-4"></p>
         </form>
       </div>
     </section>
 
     <footer
-      class="relative py-16 px-6 border-t border-gray-800 bg-gradient-to-b from-gray-900 to-black"
+      class="relative py-12 sm:py-16 px-4 sm:px-6 border-t border-gray-800 bg-gradient-to-b from-gray-900 to-black"
     >
       <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div
+          class="grid grid-cols-1 md:grid-cols-4 gap-8 sm:gap-12 mb-8 sm:mb-12"
+        >
           <!-- Brand -->
           <div class="text-center md:text-left">
-            <h3 class="text-2xl font-bold gradient-text mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold gradient-text mb-4">
               Pierre K. Amlima
             </h3>
-            <p class="text-gray-400 mb-6">Développeur Web Front End</p>
+            <p class="text-gray-400 mb-6 text-sm sm:text-base">
+              Développeur Web Front End
+            </p>
             <div class="flex justify-center md:justify-start space-x-4">
               <!-- LinkedIn -->
               <a
@@ -334,7 +459,7 @@
                   viewBox="0 0 24 24"
                 >
                   <path
-                    d="M20.52 3.48A11.93 11.93 0 0012 .07C5.38.07.07 5.38.07 12c0 2.11.55 4.15 1.6 5.95L.07 24l6.2-1.58A11.9 11.9 0 0012 24c6.62 0 11.93-5.31 11.93-11.93 0-3.18-1.24-6.17-3.41-8.34zM12 21.4c-1.9 0-3.73-.52-5.32-1.5l-.38-.23-3.67.93.98-3.58-.25-.37a9.42 9.42 0 01-1.47-5.07c0-5.2 4.23-9.43 9.43-9.43a9.38 9.38 0 019.43 9.43c0 5.2-4.23 9.42-9.43 9.42zm5.13-7.03c-.28-.14-1.65-.82-1.91-.92-.26-.1-.45-.14-.64.14-.2.28-.74.91-.91 1.1-.17.2-.34.21-.63.07-.28-.14-1.2-.44-2.3-1.4-.85-.75-1.42-1.68-1.59-1.96-.17-.28-.02-.43.13-.57.13-.13.28-.34.42-.51.14-.17.19-.29.28-.48.09-.19.05-.35-.02-.49-.07-.14-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49-.17-.01-.37-.02-.57-.02s-.53.07-.81.35c-.28.28-1.06 1.04-1.06 2.53s1.09 2.94 1.24 3.14c.15.2 2.14 3.26 5.18 4.57.72.31 1.28.50 1.72.64.72.23 1.37.20 1.89.12.58-.09 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.33-.07-.12-.26-.19-.54-.33z"
+                    d="M20.52 3.48A11.93 11.93 0 0012 .07C5.38.07.07 5.38.07 12c0 2.11.55 4.15 1.6 5.95L.07 24l6.2-1.58A11.9 11.9 0 0012 24c6.62 0 11.93-5.31 11.93-11.93 0-3.18-1.24-6.17-3.41-8.34zM12 21.4c-1.9 0-3.73-.52-5.32-1.5l-.38-.23-3.67.93.98-3.58-.25-.37a9.42 9.42 0 01-1.47-5.07c0-5.2 4.23-9.43 9.43-9.43a9.38 9.38 0 019.43 9.43c0 5.2-4.23 9.42-9.43 9.42zm5.13-7.03c-.28-.14-1.65-.82-1.91-.92-.26-.1-.45-.14-.64.14-.2.28-.74.91-.91 1.1-.17.2-.34.21-.63.07-.28-.14-1.2-.44-2.3-1.4-.85-.75-1.42-1.68-1.59-1.96-.17-.28-.02-.43.13-.57.13-.13.28-.34.42-.51.14-.17.19-.29.28-.48.09-.19.05-.35-.02-.49-.07-.14-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49-.17-.01-.37-.02-.57-.02s-.53.07-.81.35c-.28.28-1.06 1.04-1.06 2.53s1.09 2.94 1.24 3.14c.15.2 2.14 3.26 5.18 4.57.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.33-.07-.12-.26-.19-.54-.33z"
                   />
                 </svg>
               </a>
@@ -363,33 +488,35 @@
 
           <!-- Liens rapides -->
           <div class="text-center md:text-left">
-            <h4 class="text-lg font-semibold text-white mb-6">Navigation</h4>
-            <ul class="space-y-3">
+            <h4 class="text-lg font-semibold text-white mb-4 sm:mb-6">
+              Navigation
+            </h4>
+            <ul class="space-y-2 sm:space-y-3">
               <li>
                 <a
                   href="index.html"
-                  class="text-gray-400 hover:text-white transition-colors"
+                  class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base"
                   >Accueil</a
                 >
               </li>
               <li>
                 <a
-                  href="index.html#projects"
-                  class="text-gray-400 hover:text-white transition-colors"
+                  href="#projets"
+                  class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base"
                   >Projets</a
                 >
               </li>
               <li>
                 <a
-                  href="index.html#propos"
-                  class="text-gray-400 hover:text-white transition-colors"
+                  href="#propos"
+                  class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base"
                   >À propos</a
                 >
               </li>
               <li>
                 <a
                   href="contact.html"
-                  class="text-gray-400 hover:text-white transition-colors"
+                  class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base"
                   >Contact</a
                 >
               </li>
@@ -398,24 +525,34 @@
 
           <!-- Compétences -->
           <div class="text-center md:text-left">
-            <h4 class="text-lg font-semibold text-white mb-6">Expertises</h4>
-            <ul class="space-y-3">
-              <li class="text-gray-400">Développement React</li>
-              <li class="text-gray-400">Applications Responsive</li>
-              <li class="text-gray-400">Canva</li>
-              <li class="text-gray-400">Intégration Web</li>
+            <h4 class="text-lg font-semibold text-white mb-4 sm:mb-6">
+              Expertises
+            </h4>
+            <ul class="space-y-2 sm:space-y-3">
+              <li class="text-gray-400 text-sm sm:text-base">
+                Développement React
+              </li>
+              <li class="text-gray-400 text-sm sm:text-base">
+                Applications Responsive
+              </li>
+              <li class="text-gray-400 text-sm sm:text-base">Canva</li>
+              <li class="text-gray-400 text-sm sm:text-base">
+                Intégration Web
+              </li>
             </ul>
           </div>
 
           <!-- Contact -->
           <div class="text-center md:text-left">
-            <h4 class="text-lg font-semibold text-white mb-6">Contactez-moi</h4>
-            <p class="text-gray-400 mb-4">
+            <h4 class="text-lg font-semibold text-white mb-4 sm:mb-6">
+              Contactez-moi
+            </h4>
+            <p class="text-gray-400 mb-4 text-sm sm:text-base">
               Disponible pour de nouveaux projets
             </p>
             <a
               href="mailto:pierreamlima040@gmail.com"
-              class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-1"
+              class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-medium py-2 px-4 sm:px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-1 text-sm sm:text-base"
             >
               Me contacter
             </a>
@@ -423,12 +560,88 @@
         </div>
 
         <!-- Copyright -->
-        <div class="pt-8 mt-8 border-t border-gray-800 text-center">
-          <p class="text-gray-500 text-sm">
-            &copy; 2023 Pierre K. Amlima. Tous droits réservés.
+        <div
+          class="pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-gray-800 text-center"
+        >
+          <p class="text-gray-500 text-xs sm:text-sm">
+            &copy; 202 Pierre K. Amlima. Tous droits réservés.
           </p>
         </div>
       </div>
     </footer>
+
+    <!-- EmailJS Script -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+      // Initialisation EmailJS
+      emailjs.init("F8rBOrnSbJJVeT2pH");
+
+      // Fonction pour afficher une notification animée
+      function showNotification(message, type = "success") {
+        const notif = document.getElementById("notification");
+        notif.innerText = message;
+        notif.className =
+          "fixed top-5 right-5 max-w-sm w-full rounded-xl shadow-lg p-4 text-white opacity-0 transform translate-y-5 transition-all duration-500 ease-in-out";
+
+        if (type === "success") {
+          notif.classList.add("bg-green-500");
+        } else {
+          notif.classList.add("bg-red-500");
+        }
+
+        // Apparition animée
+        setTimeout(() => {
+          notif.classList.remove("hidden", "opacity-0", "translate-y-5");
+          notif.classList.add("opacity-100", "translate-y-0");
+        }, 50);
+
+        // Disparition après 4s
+        setTimeout(() => {
+          notif.classList.remove("opacity-100", "translate-y-0");
+          notif.classList.add("opacity-0", "translate-y-5");
+          setTimeout(() => notif.classList.add("hidden"), 500);
+        }, 4000);
+      }
+
+      // Gestion de l’envoi du formulaire
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          emailjs.sendForm("service_vn82wn9", "template_c3dcnnu", this).then(
+            () => {
+              showNotification("✅ Message envoyé avec succès !");
+              this.reset();
+            },
+            (error) => {
+              showNotification("❌ Erreur : " + error.text, "error");
+            }
+          );
+        });
+      function showNotification(message, type = "success") {
+        const container = document.getElementById("notification");
+
+        // Création du toast
+        const toast = document.createElement("div");
+        toast.className = `
+    px-4 py-2 rounded-lg shadow-lg text-white animate-slide-in
+    ${type === "success" ? "bg-green-600" : "bg-red-600"}
+  `;
+        toast.textContent = message;
+
+        // Ajout du toast au container
+        container.appendChild(toast);
+
+        // Suppression après 3s avec animation
+        setTimeout(() => {
+          toast.classList.add("animate-slide-out");
+          setTimeout(() => toast.remove(), 500); // délai pour finir l'animation
+        }, 3000);
+      }
+    </script>
+    <!-- Notification container -->
+    <!-- Container de notifications en bas à droite -->
+    <div id="notification" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
   </body>
 </html>
